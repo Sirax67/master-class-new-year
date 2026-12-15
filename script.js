@@ -1,4 +1,3 @@
-// === СНЕГ НА ФОНЕ ===
 const snowContainer = document.getElementById("snow");
 const flakeSymbols = ["❄", "❅", "❆", "✦", "•"];
 
@@ -17,14 +16,11 @@ function createFlake() {
 
 setInterval(createFlake, 200);
 
-// === ПЕЧАТЬ ЗАГОЛОВКА ===
-// Берём текст прямо из HTML — то, что написал участник
 const title = document.getElementById("title");
-const titleText = title.innerHTML; // например: "Привет, Дед Мороз!" или "ПИСЬМО<br>ДЕДУ МОРОЗУ"
-title.innerHTML = ""; // очищаем, будем печатать
+const titleText = title.innerHTML;
+title.innerHTML = "";
 
 let charIndex = 0;
-// Считаем только видимые символы (без тегов) для правильной скорости
 const plainText = titleText.replace(/<[^>]*>/g, "");
 
 function typeTitle() {
@@ -32,7 +28,6 @@ function typeTitle() {
     let plainCount = 0;
     for (let i = 0; i < titleText.length; i++) {
         if (titleText[i] === "<") {
-            // это тег (например <br>) — пропускаем целиком
             const brEnd = titleText.indexOf(">", i);
             displayed += titleText.substring(i, brEnd + 1);
             i = brEnd;
@@ -52,7 +47,6 @@ const typeTimer = setInterval(() => {
     if (charIndex >= plainText.length) clearInterval(typeTimer);
 }, 80);
 
-// === ПЕРЕКЛЮЧЕНИЕ ПИСЕМ ===
 const beforeSend = document.getElementById("beforeSend");
 const afterSend = document.getElementById("afterSend");
 const sendBtn = document.getElementById("sendBtn");
@@ -74,20 +68,16 @@ const otvety = [
 ];
 
 sendBtn.addEventListener("click", function (e) {
-    // Снежинки из кнопки
     for (let i = 0; i < 8; i++) {
         setTimeout(() => createClickFlake(e), i * 60);
     }
 
-    // Первое письмо улетает влево
     beforeSend.classList.add("slide-out-left");
 
-    // Через 0.8 сек показываем второе письмо
     setTimeout(() => {
         beforeSend.style.display = "none";
         beforeSend.classList.remove("slide-out-left");
 
-        // Ставим случайный ответ
         const randomOtv = otvety[Math.floor(Math.random() * otvety.length)];
         responseText.textContent = "";
         let respCharIndex = 0;
@@ -97,7 +87,6 @@ sendBtn.addEventListener("click", function (e) {
             if (respCharIndex > randomOtv.length) clearInterval(respTimer);
         }, 40);
 
-        // Второе письмо прилетает справа
         afterSend.style.display = "block";
         afterSend.classList.add("slide-in-right");
 
@@ -108,14 +97,12 @@ sendBtn.addEventListener("click", function (e) {
 });
 
 resetBtn.addEventListener("click", function () {
-    // Второе письмо улетает вправо
     afterSend.classList.add("slide-out-right");
 
     setTimeout(() => {
         afterSend.style.display = "none";
         afterSend.classList.remove("slide-out-right");
 
-        // Первое письмо прилетает слева
         beforeSend.style.display = "block";
         beforeSend.classList.add("slide-in-left");
 
@@ -123,7 +110,6 @@ resetBtn.addEventListener("click", function () {
             beforeSend.classList.remove("slide-in-left");
         }, 800);
 
-        // Перезапускаем печать заголовка
         title.innerHTML = "";
         charIndex = 0;
         const newTimer = setInterval(() => {
