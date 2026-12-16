@@ -16,7 +16,6 @@ body {
     overflow: hidden;
 }
 
-/* ===== СНЕГ ===== */
 .snow {
     position: fixed;
     top: 0;
@@ -89,7 +88,6 @@ body {
     100% { opacity: 1; transform: translateX(0); }
 }
 
-/* ===== КОНТЕНТ ===== */
 .card-content {
     justify-content: center;
     position: relative;
